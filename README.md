@@ -8,6 +8,8 @@ Compare a per-seat renewal with a flat subscription after accounting for license
 
 [![Validate](https://github.com/kenhugdahl-pixel/renewal-cost-lab/actions/workflows/validate.yml/badge.svg)](https://github.com/kenhugdahl-pixel/renewal-cost-lab/actions/workflows/validate.yml) &nbsp; `JavaScript` `No dependencies` `Fictional data`
 
+[![Switching saves $1,440 in this fictional example](preview.jpg)](https://kenhugdahl-pixel.github.io/renewal-cost-lab/)
+
 ## Decision brief
 
 A fictional service desk pays $18 per seat per month, billed in packs of 10 with a minimum of 120 seats. A competing offer costs $2,100 per month for up to 150 seats, plus a one-time migration fee. Both offers have the same term.
@@ -42,6 +44,8 @@ Open `index.html` in a browser. The view passes the selected option indexes to a
 Run `node verify.cjs` with Node.js 22 or later. It checks 7 expected outcomes and the output structure of all 48 combinations. [Inspect the tests](verify.cjs).
 
 ## Roadmap
+
+[Track the next improvement](https://github.com/kenhugdahl-pixel/renewal-cost-lab/issues/1)
 
 - [ ] Allow headcount to change at the start of year two.
 - [ ] Show the break-even fee for a negotiated renewal discount.
