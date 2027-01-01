@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Vendor Review · Renewal cost comparison</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="model.js"></script>
+<script defer src="view.js"></script>
+</head>
+<body>
+<nav><span><b class="logo">05</b>Vendor Review / Renewal cost comparison</span><a href="https://github.com/kenhugdahl-pixel">All labs ↗</a></nav>
+<main>
+  <header><small>Interactive case study · Fictional data</small>
+    <h1>Does switching vendors pay off within the term?</h1><p>A fictional service desk pays $18 per seat per month, billed in packs of 10 with a minimum of 120 seats. A competing offer costs $2,100 per month for up to 150 seats, plus a one-time migration fee. Both offers have the same term.</p>
+  </header>
+  <div class="grid">
+    <section aria-label="Scenario inputs">
+      <div class="row"><h2>Change the scenario</h2><button type="button" id="reset">Reset</button></div>
+      <label>Required seats<select><option>133 users</option><option>124 users</option><option>116 users</option><option>151 users</option></select></label>
+      <label>Contract term<select><option>12 months</option><option>24 months</option><option>36 months</option></select></label>
+      <label>Migration fee<select><option>$3,600</option><option>$1,200</option><option>$5,040</option><option>$6,000</option></select></label>
+    </section>
+    <article id="decision" aria-live="polite" aria-atomic="true">
+      <small><span class="dot"></span>Decision</small>
+      <h2 id="status"></h2><p id="detail"></p><dl id="metrics"></dl>
+      <small>Next step</small><p id="next"></p>
+      <noscript>Enable JavaScript to calculate the result.</noscript>
+    </article>
+  </div>
+  <aside><h2>Try this comparison</h2><p>Try 124 and 133 users with the same migration fee. Crossing a pack boundary changes the monthly bill enough to change the decision.</p>
+    <details><summary>Model assumptions and limits</summary><p>The comparison assumes constant headcount, identical service and flat prices in US dollars. It excludes tax, discounting, downtime and any costs outside the migration fee.</p></details>
+  </aside>
+</main>
+<footer><span>No data entry or tracking</span><a href="https://github.com/kenhugdahl-pixel/renewal-cost-lab">Source and tests ↗</a></footer>
+</body>
+</html>
