@@ -15,12 +15,21 @@ const cases = [
   [[3,2,1],"New quote needed"]
 ]
 for (const [input, status] of cases) assert.equal(evaluate(input).status, status, String(input))
+// Rows follow the four headcounts. Columns follow the three contract terms.
+const breakEvenFees = [
+  ['$5,040', '$10,080', '$15,120'],
+  ['$2,880', '$5,760', '$8,640'],
+  ['$720', '$1,440', '$2,160'],
+  ['Unquoted', 'Unquoted', 'Unquoted']
+]
 const all = choices.reduce((seq, n) => seq.flatMap(s => Array.from({length:n}, (_, i) => [...s, i])), [[]])
 for (const input of all) {
   const result = evaluate(input)
   assert.deepEqual(result, evaluate([...input]))
   assert.ok(['ok','warn','stop'].includes(result.tone))
-  assert.equal(result.metrics.length, 3)
+  assert.equal(result.metrics.length, 4)
+  const [demand, term] = input
+  assert.deepEqual(result.metrics[3], ['Break-even fee', breakEvenFees[demand][term]], String(input))
   for (const pair of result.metrics) assert.equal(pair.length, 2)
   for (const field of [result.status, result.detail, result.next, ...result.metrics.flat()]) {
     assert.ok(typeof field === 'string' && field.trim().length > 0)
