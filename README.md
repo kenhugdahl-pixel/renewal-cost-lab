@@ -23,8 +23,11 @@ A fictional service desk pays $18 per seat per month, billed in packs of 10 with
 | Billed seats | 140 | 130 |
 | Renewal | $30,240 | $28,080 |
 | Switch | $28,800 | $28,800 |
+| Break-even migration fee | $5,040 | $2,880 |
 
 **What changes?** Try 124 and 133 users with the same migration fee. Crossing a pack boundary changes the monthly bill enough to change the decision.
+
+**How much can migration cost?** Subtract the flat subscription for the full term from the renewal total. For 133 users over 12 months, $30,240 minus $25,200 leaves $5,040. Select that fee to see both offers tie. Switching costs less below that fee. At 151 users the flat offer no longer applies, so the model shows “Unquoted” for both the switch and the break-even fee.
 
 **Where the model stops.** The comparison assumes constant headcount, identical service and flat prices in US dollars. It excludes tax, discounting, downtime and any costs outside the migration fee.
 
@@ -41,14 +44,15 @@ flowchart LR
 
 Open `index.html` in a browser. The view passes the selected option indexes to a pure function. No server or API key is required.
 
-Run `node verify.cjs` with Node.js 22 or later. It checks 7 expected outcomes and the output structure of all 48 combinations. [Inspect the tests](verify.cjs).
+Run `node verify.cjs` with Node.js 22 or later. It checks 7 expected outcomes plus the break-even fee and output structure for all 48 combinations. [Inspect the tests](verify.cjs).
 
 ## Roadmap
 
-[Track the next improvement](https://github.com/kenhugdahl-pixel/renewal-cost-lab/issues/1)
+[Break-even fee discussion](https://github.com/kenhugdahl-pixel/renewal-cost-lab/issues/1)
 
 - [ ] Allow headcount to change at the start of year two.
 - [ ] Show the break-even fee for a negotiated renewal discount.
+- [x] Show the break-even migration fee when the flat offer covers demand.
 
 ## Version history
 
